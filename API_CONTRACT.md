@@ -212,7 +212,7 @@ Toutes les erreurs retournent un objet JSON avec une seule clé :
 
 ## Événements Kafka publiés
 
-Topic `ecommerce-events`, clé `orderId`, enveloppe de `docs/LAB4_CONTRACTS.md` §3.
+Topic `ecommerce-events`, clé `orderId`, enveloppe de [`LAB4_CONTRACTS.md`](https://github.com/DOUAEM449/MSOA-E-com-Microservices/blob/main/docs/LAB4_CONTRACTS.md) §3.
 
 L'événement est écrit dans `payments_outbox` par la transaction qui change le paiement, puis envoyé à Kafka (environ 1 s plus tard, ou dès que Kafka est de nouveau disponible). Un événement peut arriver deux fois avec le même `eventId` : le consommateur doit ignorer un `eventId` déjà traité.
 

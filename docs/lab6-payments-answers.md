@@ -1,6 +1,6 @@
 # Lab 6 — Conteneurisation du service Payments (Taha)
 
-Service : `services/payments` · port **8085** · fichiers : [`Dockerfile`](../Dockerfile), [`.dockerignore`](../.dockerignore)
+Service : Payments · port **8085** · fichiers : [`Dockerfile`](../Dockerfile), [`.dockerignore`](../.dockerignore)
 
 ## Q4 — Environnement d'exécution
 
@@ -88,7 +88,7 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8085"]
 **a.** Depuis la racine du projet :
 
 ```bash
-docker build -t payments-service:1.0 services/payments
+docker build -t payments-service:1.0 .
 ```
 
 **b.**
@@ -97,7 +97,7 @@ docker build -t payments-service:1.0 services/payments
 docker run -d --name payments -p 8085:8085 -v payments-data:/app/db payments-service:1.0
 ```
 
-Pour pouvoir payer, le conteneur doit aussi être sur le réseau d'Orders, avec `ORDERS_URL=http://orders:8084` : c'est ce que fait `compose.yaml`.
+Pour pouvoir payer, le conteneur doit aussi être sur le réseau d'Orders, avec `ORDERS_URL=http://orders:8084` : c'est ce que fait le [`compose.yaml` de l'équipe](https://github.com/DOUAEM449/MSOA-E-com-Microservices/blob/main/compose.yaml).
 
 **c. Tests** (10/12/2026, Docker 29.1.3, port hôte 18095). Sortie complète : [`runtime.txt`](evidence/lab6/runtime.txt).
 

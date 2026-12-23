@@ -1,9 +1,9 @@
 # Lab 7 — Orchestration : service Payments (Taha)
 
-Fichiers : [`services/payments/k8s/`](../k8s/) · preuves : [`evidence/lab7/`](evidence/lab7/)
+Fichiers : [`k8s/`](../k8s/) · preuves : [`evidence/lab7/`](evidence/lab7/)
 Image : `tahakachmar/payments-service:1.0` (publiée au Lab 6) · cluster : **k3s v1.34.1** dans un conteneur Docker (1 nœud), tests du 16/12/2026.
 
-Payments a besoin d'Orders, de RabbitMQ et de Kafka. On utilise les fichiers de Douae : [`services/orders/k8s/`](../../orders/k8s/) et [`k8s/infra/`](../../../k8s/infra/).
+Payments a besoin d'Orders, de RabbitMQ et de Kafka. On utilise les fichiers de Douae : [`services/orders/k8s/`](https://github.com/DOUAEM449/MSOA-E-com-Microservices/tree/main/services/orders/k8s) et [`k8s/infra/`](https://github.com/DOUAEM449/MSOA-E-com-Microservices/tree/main/k8s/infra).
 
 ## Part II — Déploiement avec Kubernetes
 
@@ -61,10 +61,10 @@ Payments a besoin d'Orders, de RabbitMQ et de Kafka. On utilise les fichiers de 
 
 **a.**
 ```bash
-kubectl apply -f k8s/infra/                      # Kafka et RabbitMQ (une fois pour l'équipe)
-kubectl apply -f services/payments/k8s/pvc.yaml
-kubectl apply -f services/payments/k8s/deployment.yaml
-kubectl apply -f services/payments/k8s/service.yaml
+kubectl apply -f k8s/infra/                      # dépôt de l'équipe : Kafka et RabbitMQ (une fois)
+kubectl apply -f k8s/pvc.yaml
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
 ```
 
 **b.**
@@ -114,8 +114,8 @@ Catalog et Inventory tournaient avec 1 réplica chacun, à partir de leurs image
 
 **b.** Un **ConfigMap** contient `nginx.conf`, et un **Deployment** lance l'image officielle `nginx:1.27-alpine` avec ce fichier.
 ```bash
-kubectl create configmap payments-nginx-conf --from-file=services/payments/k8s/nginx.conf
-kubectl apply -f services/payments/k8s/nginx.yaml
+kubectl create configmap payments-nginx-conf --from-file=k8s/nginx.conf
+kubectl apply -f k8s/nginx.yaml
 ```
 
 **c.** Service `payments-nginx`, type `NodePort`, port **30085**. Si le cluster ne publie pas ce port sur Windows : `kubectl port-forward svc/payments-nginx 18080:80`.

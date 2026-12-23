@@ -1,8 +1,10 @@
 # Lab 8 — Gestion des données : service Payments (Taha)
 
-Code : [`services/payments/`](../) · base : service `payments-db` de [`compose.yaml`](../../../compose.yaml) · preuves : [`evidence/lab8/`](evidence/lab8/)
+Code : [racine du dépôt](../) · base : service `payments-db` de [`compose.yaml`](../compose.yaml) · preuves : [`evidence/lab8/`](evidence/lab8/)
 
 Tests dans Docker avec PostgreSQL 16, RabbitMQ, Kafka et les vrais services : le 17/12/2026 (Q6 à Q11), puis le 23/12/2026 avec la Saga et le dashboard de l'équipe (Q13, Q14).
+
+Les PR citées (50, 51, 52) sont celles du [dépôt de l'équipe](https://github.com/DOUAEM449/MSOA-E-com-Microservices/pulls).
 
 | Questions | État |
 |---|---|
@@ -96,12 +98,12 @@ Le port n'est publié que sur la machine locale (`127.0.0.1:5436`), pour les tes
 
 ```bash
 # base SQLite fournie
-docker compose run --rm --no-deps -v "./services/payments/db:/sqlite:ro" payments python migrate_sqlite.py /sqlite/payments.db
+docker compose run --rm --no-deps -v "./db:/sqlite:ro" payments python migrate_sqlite.py /sqlite/payments.db
 ```
 
 Dans Git Bash, lancer d'abord `export MSYS_NO_PATHCONV=1`.
 
-Pour reprendre les paiements faits pendant le Lab 6, on remplace `./services/payments/db` par l'ancien volume Docker (`<projet>_payments-data`).
+Pour reprendre les paiements faits pendant le Lab 6, on remplace `./db` par l'ancien volume Docker (`<projet>_payments-data`).
 
 | SQLite | PostgreSQL | Raison |
 |---|---|---|
@@ -265,7 +267,6 @@ Les paiements migrés de SQLite (Q7) n'ont pas d'événement : ils n'apparaissen
 
 ```bash
 docker compose up -d --wait payments-db
-cd services/payments
 python -m pytest tests/ -v
 ```
 

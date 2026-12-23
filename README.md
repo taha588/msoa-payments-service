@@ -1,5 +1,9 @@
 # Payments Service
 
+Payments microservice of an e-commerce platform (Microservice-oriented Architectures, Master Big Data & Data Science).
+
+This repository contains only the Payments part, extracted with its history from the [team project](https://github.com/DOUAEM449/MSOA-E-com-Microservices), where the other services are (Auth, Catalog, Inventory, Orders, Shipping).
+
 | Property     | Value                          |
 |--------------|--------------------------------|
 | **Port**     | 8085                           |
@@ -12,6 +16,7 @@
 | Path | Content |
 |---|---|
 | `*.py`, `requirements.txt`, `Dockerfile` | Service code and image |
+| `compose.yaml` | The service with PostgreSQL, RabbitMQ and Kafka |
 | `db/` | SQLite database provided at the start (source of the Lab 8 migration) |
 | `migrate_sqlite.py` | Copies the SQLite payments to PostgreSQL (Lab 8) |
 | `k8s/` | Kubernetes and NGINX files (Lab 7) |
@@ -33,16 +38,23 @@
 
 ## How to run
 
-PostgreSQL must be running first (also before `scripts/start-services.ps1`):
+With Docker (service, PostgreSQL, RabbitMQ and Kafka):
+
+```bash
+docker compose up -d --build --wait payments
+```
+
+Or with Python, and only PostgreSQL in Docker:
 
 ```bash
 docker compose up -d --wait payments-db
-cd services/payments
 pip install -r requirements.txt
 python main.py
 ```
 
-The service starts on **http://localhost:8085**.
+The service starts on **http://localhost:8085** (documentation: `/docs`).
+
+Paying an order needs the Orders service on `ORDERS_URL`. Without it, `POST /api/payments` answers `503`.
 
 The detailed contract is available in [API_CONTRACT.md](API_CONTRACT.md).
 
@@ -52,7 +64,7 @@ The tests use the `payments-db` container, each in its own temporary schema. Wit
 
 ```bash
 docker compose up -d --wait payments-db
-cd services/payments
+pip install -r requirements.txt
 python -m pytest tests/ -v
 ```
 
@@ -87,7 +99,7 @@ Set the `orderId` variable to a valid `PENDING_PAYMENT` order ID before running 
 
 ## Shipment requests via RabbitMQ (Lab 4)
 
-Once the order is `PAID`, Payments publishes a `ShipmentRequested` message to the durable queue `shipping_requests`. The Shipping service consumes it. Contract: `docs/LAB4_CONTRACTS.md` §2. Code: `messaging.py`.
+Once the order is `PAID`, Payments publishes a `ShipmentRequested` message to the durable queue `shipping_requests`. The Shipping service consumes it. Contract: [`LAB4_CONTRACTS.md`](https://github.com/DOUAEM449/MSOA-E-com-Microservices/blob/main/docs/LAB4_CONTRACTS.md) §2. Code: `messaging.py`.
 
 - The response is returned without waiting for Shipping.
 - One connection and channel are reused. The connection is opened on the first payment, so Payments starts even if RabbitMQ is down.
